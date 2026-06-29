@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Maison Noir | Luxury Bath Atelier</title>
+<meta name="description" content="Bespoke copper soaking tubs, obsidian baths & Nero Marquina basins. Museum-grade luxury bath fixtures crafted in India." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  :root {
+    --obsidian: oklch(0.13 0.005 60);
+    --background: oklch(0.10 0.005 60);
+    --graphite: oklch(0.20 0.008 60);
+    --card: oklch(0.14 0.006 60);
+    --muted: oklch(0.18 0.006 60);
+    --border: oklch(0.25 0.008 60);
+    --foreground: oklch(0.92 0.015 80);
+    --muted-fg: oklch(0.65 0.015 70);
+    --brass: oklch(0.78 0.13 75);
+    --copper: oklch(0.62 0.13 45);
+    --destructive: oklch(0.55 0.22 25);
+    --shadow-elegant: 0 30px 80px -30px rgba(0,0,0,0.75);
+    --shadow-glow: 0 0 60px -10px oklch(0.78 0.13 70 / 0.35);
+    --font-display: 'Cormorant Garamond', serif;
+    --font-sans: 'Inter', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  ::selection { background: var(--brass); color: var(--obsidian); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--background); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--brass); }
+
+  /* ─── HEADER ─── */
+  #site-header {
+    position: sticky; top: 0; z-index: 100;
+    background: oklch(0.13 0.005 60 / 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    max-width: 1280px; margin: 0 auto;
+    padding: 0 2rem;
+    height: 80px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+  .nav-links a {
+    font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--muted-fg); text-decoration: none;
+    transition: color 0.3s; position: relative; padding-bottom: 4px;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 0; height: 1px; background: var(--brass);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--brass); }
+  .nav-links a:hover::after { width: 100%; }
+  .logo { text-align: center; cursor: pointer; }
+  .logo-name {
+    font-family: var(--font-display); font-size: 1.6rem; font-weight: 300;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--foreground);
+    transition: color 0.4s; display: block;
+  }
+  .logo:hover .logo-name { color: var(--brass); }
+  .logo-sub {
+    font-size: 0.52rem; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--brass); display: block; margin-top: 2px;
+  }
+  .header-actions { display: flex; align-items: center; gap: 4px; }
+  .icon-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--muted-fg); padding: 10px; border-radius: 50%;
+    transition: all 0.3s; position: relative; display: flex; align-items: center;
+  }
+  .icon-btn:hover { color: var(--brass); background: oklch(0.13 0.005 60 / 0.5); }
+  .badge {
+    position: absolute; top: 6px; right: 6px;
+    background: var(--brass); color: var(--obsidian);
+    font-size: 0.55rem; font-weight: 700; font-family: var(--font-sans);
+    width: 16px; height: 16px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    display: none;
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .header-inner { padding: 0 1rem; }
+    .logo-name { font-size: 1.2rem; }
+  }
+
+  /* ─── MAIN CONTENT ─── */
+  #app { flex: 1; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    background: var(--background);
+    padding: 4rem 2rem 2rem;
+  }
+  .footer-grid {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 3rem;
+  }
+  .footer-col h4 {
+    font-size: 0.65rem; letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--brass); font-weight: 500; font-family: var(--font-sans);
+    margin-bottom: 1.2rem;
+  }
+  .footer-col a, .footer-col p {
+    display: block; font-size: 0.72rem; color: var(--muted-fg);
+    text-decoration: none; margin-bottom: 0.7rem; line-height: 1.7;
+    letter-spacing: 0.05em; transition: color 0.3s;
+  }
+  .footer-col a:hover { color: var(--foreground); }
+  .footer-brand { font-family: var(--font-display); font-size: 1.1rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.5rem; display: block; }
+  .footer-bar {
+    max-width: 1280px; margin: 3rem auto 0;
+    border-top: 1px solid oklch(0.25 0.008 60 / 0.4);
+    padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-bar span { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted-fg); }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative; min-height: 88vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; background: var(--obsidian);
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+  }
+  .hero-bg img {
+    width: 100%; height: 100%; object-fit: cover;
+    opacity: 0.3; mix-blend-mode: luminosity;
+    transform: scale(1.05);
+    animation: heroScale 12s ease-out forwards;
+  }
+  @keyframes heroScale { to { transform: scale(1); } }
+  .hero-bg::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to top, var(--background) 0%, rgba(0,0,0,0.6) 50%, transparent 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 1;
+    text-align: center; padding: 2rem;
+    max-width: 900px;
+    animation: fadeUp 1.2s cubic-bezier(0.16,1,0.3,1) forwards;
+  }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  .eyebrow {
+    font-size: 0.68rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--brass); font-family: var(--font-sans); font-weight: 500;
+    display: block; margin-bottom: 1rem;
+  }
+  .brass-bar {
+    width: 3rem; height: 1px; background: var(--brass);
+    margin: 0 auto 2.5rem; opacity: 0.8;
+  }
+  .hero h1 {
+    font-family: var(--font-display); font-size: clamp(2.5rem, 7vw, 5.5rem);
+    font-weight: 300; letter-spacing: 0.08em; line-height: 1.15;
+    color: var(--foreground);
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, oklch(0.88 0.08 80), oklch(0.78 0.13 75), oklch(0.68 0.11 65));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    margin-top: 1.5rem; font-size: 0.9rem; color: var(--muted-fg);
+    max-width: 500px; margin-left: auto; margin-right: auto;
+    line-height: 1.8; letter-spacing: 0.05em;
+  }
+  .cta-group { margin-top: 2.5rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--brass); color: var(--obsidian);
+    border: none; cursor: pointer;
+    padding: 1rem 2.5rem; font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    font-family: var(--font-sans);
+    transition: all 0.5s; display: inline-flex; align-items: center; gap: 0.5rem;
+    box-shadow: var(--shadow-glow); text-decoration: none;
+  }
+  .btn-primary:hover { background: var(--foreground); }
+  .btn-outline {
+    background: transparent; color: var(--foreground);
+    border: 1px solid var(--border); cursor: pointer;
+    padding: 1rem 2.5rem; font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    font-family: var(--font-sans);
+    transition: all 0.5s; display: inline-flex; align-items: center; gap: 0.5rem;
+    text-decoration: none;
+  }
+  .btn-outline:hover { background: var(--graphite); border-color: var(--brass); }
+
+  /* ─── SECTION ─── */
+  .section { padding: 6rem 2rem; }
+  .section-inner { max-width: 1280px; margin: 0 auto; }
+  .section-header { text-align: center; max-width: 700px; margin: 0 auto 4rem; }
+  .section-title {
+    font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 300; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--foreground); margin-top: 1.5rem;
+  }
+  .section-subtitle {
+    font-size: 0.72rem; color: var(--muted-fg); letter-spacing: 0.15em;
+    text-transform: uppercase; line-height: 1.8; margin-top: 1rem;
+  }
+
+  /* ─── PRODUCT GRID ─── */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+  }
+  .product-card {
+    background: var(--card); border: 1px solid var(--border);
+    overflow: hidden; cursor: pointer;
+    transition: all 0.5s; display: flex; flex-direction: column;
+    box-shadow: var(--shadow-elegant);
+  }
+  .product-card:hover { border-color: oklch(0.78 0.13 75 / 0.6); }
+  .product-card:hover .product-img { transform: scale(1.05); mix-blend-mode: normal; }
+  .product-img-wrap {
+    aspect-ratio: 4/5; overflow: hidden;
+    background: var(--obsidian); border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .product-img-wrap::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.1) 50%, transparent 100%);
+  }
+  .product-img {
+    width: 100%; height: 100%; object-fit: cover;
+    mix-blend-mode: luminosity; transition: all 0.7s;
+  }
+  .product-info { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; gap: 1rem; }
+  .product-info-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  .product-name {
+    font-family: var(--font-display); font-size: 1.2rem; font-weight: 300;
+    letter-spacing: 0.08em; color: var(--foreground);
+    transition: color 0.3s;
+  }
+  .product-card:hover .product-name { color: var(--brass); }
+  .product-price {
+    font-family: monospace; font-size: 0.8rem; color: var(--brass);
+    white-space: nowrap; margin-top: 3px;
+  }
+  .product-desc { font-size: 0.72rem; color: var(--muted-fg); line-height: 1.7; }
+  .product-footer {
+    border-top: 1px solid oklch(0.25 0.008 60 / 0.4); padding-top: 1rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+    font-family: var(--font-sans);
+  }
+  .product-cat { color: var(--muted-fg); }
+  .product-cta { color: var(--brass); font-weight: 500; transition: color 0.3s; display: flex; align-items: center; gap: 4px; }
+  .product-card:hover .product-cta { color: var(--foreground); }
+
+  /* ─── FILTER BAR ─── */
+  .filter-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+    border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; margin-bottom: 3rem;
+  }
+  .filter-tabs { display: flex; gap: 0.5rem; }
+  .filter-tab {
+    padding: 0.6rem 1.2rem; font-size: 0.65rem; letter-spacing: 0.2em;
+    text-transform: uppercase; border: none; cursor: pointer;
+    font-family: var(--font-sans); font-weight: 500;
+    transition: all 0.3s; background: transparent; color: var(--muted-fg);
+  }
+  .filter-tab.active { background: var(--brass); color: var(--obsidian); font-weight: 600; }
+  .filter-tab:not(.active):hover { color: var(--foreground); background: oklch(0.20 0.008 60 / 0.4); }
+  .sort-select {
+    background: var(--card); color: var(--foreground); border: 1px solid var(--border);
+    padding: 0.6rem 1rem; font-size: 0.7rem; font-family: var(--font-sans);
+    letter-spacing: 0.05em; cursor: pointer;
+    transition: border-color 0.3s; outline: none;
+  }
+  .sort-select:focus { border-color: var(--brass); }
+
+  /* ─── PRODUCT DETAIL ─── */
+  .detail-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+  }
+  @media (max-width: 900px) { .detail-layout { grid-template-columns: 1fr; gap: 2rem; } }
+  .visualizer-box {
+    background: var(--obsidian); border: 1px solid var(--border);
+    aspect-ratio: 4/3; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow-elegant);
+  }
+  .viz-img {
+    max-height: 85%; max-width: 85%; object-fit: contain;
+    transition: all 0.8s ease-out;
+  }
+  .viz-overlay-badge {
+    position: absolute; top: 1rem; left: 1rem;
+    background: rgba(0,0,0,0.5); backdrop-filter: blur(8px);
+    border: 1px solid oklch(0.25 0.008 60 / 0.5);
+    padding: 0.4rem 0.8rem;
+  }
+  .viz-badge-label {
+    font-size: 0.5rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--brass); font-weight: 600; font-family: var(--font-sans);
+    display: flex; align-items: center; gap: 4px;
+  }
+  .viz-badge-finish {
+    font-size: 0.48rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted-fg); display: block; margin-top: 2px;
+  }
+  .viz-angle-label {
+    position: absolute; bottom: 1rem; left: 1rem;
+    background: rgba(0,0,0,0.5); backdrop-filter: blur(8px);
+    border: 1px solid oklch(0.25 0.008 60 / 0.5);
+    padding: 0.3rem 0.7rem;
+    font-size: 0.52rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--foreground); font-family: var(--font-sans);
+  }
+  .sim-visitor {
+    position: absolute; bottom: 1.5rem; right: 2rem;
+    opacity: 0; transition: opacity 0.5s; pointer-events: none;
+  }
+  .sim-visitor.visible { opacity: 0.6; }
+  .sim-visitor svg { width: 60px; height: 120px; color: var(--muted-fg); }
+  .sim-label {
+    font-size: 0.45rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--brass); text-align: center; margin-top: 4px;
+    background: rgba(0,0,0,0.5); padding: 2px 6px;
+  }
+  /* Lighting overlays */
+  .light-candle {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 45% 50%, oklch(0.78 0.13 75 / 0.12) 0%, transparent 65%);
+    animation: flicker 3s infinite alternate; transition: opacity 0.5s;
+  }
+  .light-vitrine {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at 50% 40%, transparent 15%, rgba(0,0,0,0.8) 75%);
+    transition: opacity 0.5s;
+  }
+  .light-tungsten {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 30%, oklch(0.62 0.13 45 / 0.08) 0%, transparent 60%);
+    transition: opacity 0.5s;
+  }
+  @keyframes flicker {
+    0%,100% { opacity: 1; }
+    30% { opacity: 0.75; }
+    60% { opacity: 0.9; }
+  }
+  .sim-console {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 1.5rem; margin-top: 1rem;
+  }
+  .sim-console h4 {
+    font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--brass); font-family: var(--font-sans); font-weight: 500;
+    margin-bottom: 1.2rem;
+  }
+  .sim-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .sim-group label {
+    font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted-fg); display: block; margin-bottom: 0.5rem;
+    font-family: var(--font-sans);
+  }
+  .sim-btns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.4rem; }
+  .sim-btn {
+    padding: 0.5rem 0.3rem; font-size: 0.58rem; letter-spacing: 0.12em;
+    text-transform: uppercase; border: 1px solid var(--border); cursor: pointer;
+    background: transparent; color: var(--muted-fg); font-family: var(--font-sans);
+    transition: all 0.3s;
+  }
+  .sim-btn.active { border-color: var(--brass); color: var(--brass); background: var(--background); }
+  .sim-btn:not(.active):hover { color: var(--foreground); }
+
+  /* Product detail right column */
+  .detail-col { display: flex; flex-direction: column; gap: 2rem; }
+  .product-breadcrumb {
+    font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--muted-fg); display: flex; gap: 0.5rem; align-items: center;
+  }
+  .product-breadcrumb a { color: var(--muted-fg); text-decoration: none; cursor: pointer; transition: color 0.3s; }
+  .product-breadcrumb a:hover { color: var(--brass); }
+  .product-breadcrumb span { color: var(--border); }
+  .detail-cat { font-size: 0.62rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--brass); font-weight: 500; }
+  .detail-title {
+    font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 300; letter-spacing: 0.08em; color: var(--foreground);
+    line-height: 1.2; margin-top: 0.5rem;
+  }
+  .detail-price { font-family: monospace; font-size: 1.6rem; font-weight: 300; color: var(--brass); }
+  .detail-price small { font-size: 0.62rem; color: var(--muted-fg); letter-spacing: 0.15em; text-transform: uppercase; margin-left: 0.5rem; }
+  .detail-desc { font-size: 0.82rem; color: var(--muted-fg); line-height: 1.9; letter-spacing: 0.03em; }
+  .divider { height: 1px; background: var(--border); opacity: 0.5; }
+  .finish-label { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted-fg); display: block; margin-bottom: 0.8rem; font-family: var(--font-sans); }
+  .finish-grid { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .finish-btn {
+    padding: 0.6rem 1rem; font-size: 0.65rem; letter-spacing: 0.12em;
+    text-transform: uppercase; border: 1px solid var(--border); cursor: pointer;
+    background: transparent; color: var(--muted-fg); font-family: var(--font-sans);
+    transition: all 0.3s;
+  }
+  .finish-btn.active { border-color: var(--brass); color: var(--brass); background: oklch(0.20 0.008 60 / 0.3); font-weight: 500; }
+  .finish-btn:not(.active):hover { color: var(--foreground); border-color: var(--muted-fg); }
+  .action-row { display: flex; gap: 0.8rem; }
+  .btn-cart {
+    flex: 1; background: var(--brass); color: var(--obsidian); border: none;
+    padding: 1rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.25em;
+    text-transform: uppercase; cursor: pointer; font-family: var(--font-sans);
+    transition: all 0.5s; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    box-shadow: var(--shadow-glow);
+  }
+  .btn-cart:hover { background: var(--foreground); }
+  .btn-wish {
+    padding: 1rem; border: 1px solid var(--border); background: transparent;
+    color: var(--muted-fg); cursor: pointer; transition: all 0.4s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .btn-wish:hover { border-color: var(--brass); color: var(--brass); }
+  .btn-wish.active { border-color: var(--brass); color: var(--brass); }
+  .tabs-nav { display: flex; gap: 1.5rem; border-bottom: 1px solid oklch(0.25 0.008 60 / 0.4); padding-bottom: 0.5rem; }
+  .tab-btn {
+    font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+    border: none; background: transparent; color: var(--muted-fg); cursor: pointer;
+    font-family: var(--font-sans); font-weight: 500; padding-bottom: 0.5rem;
+    border-bottom: 1px solid transparent; margin-bottom: -0.5rem;
+    transition: all 0.3s;
+  }
+  .tab-btn.active { color: var(--brass); border-bottom-color: var(--brass); }
+  .tab-btn:not(.active):hover { color: var(--foreground); }
+  .tab-content { font-size: 0.75rem; color: var(--muted-fg); line-height: 1.9; letter-spacing: 0.03em; }
+  .spec-row { display: flex; justify-content: space-between; border-bottom: 1px solid oklch(0.25 0.008 60 / 0.3); padding: 0.5rem 0; font-size: 0.72rem; }
+  .spec-key { color: var(--foreground); font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* ─── CART DRAWER ─── */
+  .overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 200;
+    display: none; backdrop-filter: blur(4px);
+  }
+  .overlay.open { display: block; }
+  .drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; width: 100%; max-width: 440px;
+    background: var(--card); border-left: 1px solid var(--border); z-index: 201;
+    display: flex; flex-direction: column; transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+    box-shadow: var(--shadow-elegant);
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer-header {
+    padding: 1.5rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .drawer-title { font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--brass); font-family: var(--font-sans); font-weight: 500; }
+  .close-btn { background: none; border: none; cursor: pointer; color: var(--muted-fg); padding: 4px; transition: color 0.3s; display: flex; align-items: center; }
+  .close-btn:hover { color: var(--foreground); }
+  .drawer-body { flex: 1; overflow-y: auto; padding: 1.5rem; }
+  .drawer-empty { text-align: center; padding: 4rem 2rem; }
+  .drawer-empty p { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted-fg); }
+  .cart-item { display: flex; gap: 1rem; padding-bottom: 1.5rem; border-bottom: 1px solid oklch(0.25 0.008 60 / 0.4); margin-bottom: 1.5rem; }
+  .cart-img { width: 80px; height: 80px; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; }
+  .cart-item-info { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .cart-item-name { font-size: 0.72rem; font-weight: 500; color: var(--foreground); letter-spacing: 0.05em; }
+  .cart-item-finish { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass); margin-top: 2px; }
+  .qty-row { display: flex; align-items: center; justify-content: space-between; margin-top: 0.5rem; }
+  .qty-ctrl { display: flex; align-items: center; border: 1px solid var(--border); background: var(--obsidian); }
+  .qty-btn { background: none; border: none; cursor: pointer; color: var(--muted-fg); padding: 5px 8px; transition: color 0.3s; display: flex; align-items: center; }
+  .qty-btn:hover { color: var(--foreground); }
+  .qty-num { font-size: 0.7rem; padding: 0 10px; font-family: monospace; }
+  .item-total { font-size: 0.72rem; font-family: monospace; color: var(--muted-fg); }
+  .remove-btn { background: none; border: none; cursor: pointer; color: var(--muted-fg); padding: 4px; display: flex; align-items: center; transition: color 0.3s; }
+  .remove-btn:hover { color: var(--destructive); }
+  .drawer-footer { padding: 1.5rem; border-top: 1px solid var(--border); background: oklch(0.13 0.005 60 / 0.4); }
+  .subtotal-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; }
+  .subtotal-label { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted-fg); }
+  .subtotal-val { font-size: 1.2rem; font-family: monospace; color: var(--brass); font-weight: 600; }
+  .checkout-note { font-size: 0.62rem; color: var(--muted-fg); line-height: 1.6; margin-bottom: 1rem; letter-spacing: 0.02em; }
+  .btn-checkout {
+    width: 100%; background: var(--brass); color: var(--obsidian); border: none;
+    padding: 1rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.25em;
+    text-transform: uppercase; cursor: pointer; font-family: var(--font-sans);
+    transition: all 0.4s; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    box-shadow: var(--shadow-glow);
+  }
+  .btn-checkout:hover { background: var(--foreground); }
+
+  /* ─── MANIFESTO ─── */
+  .manifesto {
+    text-align: center; max-width: 900px; margin: 0 auto;
+    padding: 6rem 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .manifesto blockquote {
+    font-family: var(--font-display); font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-weight: 300; font-style: italic; color: var(--foreground);
+    line-height: 1.7; letter-spacing: 0.05em;
+  }
+  .manifesto cite {
+    display: block; margin-top: 1.5rem;
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted-fg); font-style: normal; font-family: var(--font-sans);
+  }
+
+  /* ─── MATERIALS GRID ─── */
+  .materials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; }
+  .material-card {
+    background: var(--card); border: 1px solid var(--border); padding: 2.5rem;
+    transition: border-color 0.3s; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .material-card:hover { border-color: oklch(0.78 0.13 75 / 0.3); }
+  .mat-num { font-size: 0.8rem; font-family: monospace; color: var(--brass); font-weight: 600; margin-bottom: 1.2rem; }
+  .mat-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 300; color: var(--foreground); letter-spacing: 0.08em; margin-bottom: 0.8rem; }
+  .mat-desc { font-size: 0.72rem; color: var(--muted-fg); line-height: 1.8; }
+  .mat-footer { border-top: 1px solid oklch(0.25 0.008 60 / 0.4); padding-top: 1rem; margin-top: 1.5rem; }
+  .mat-footer span { font-size: 0.58rem; letter-spacing: 0.25em; text-transform: uppercase; font-family: var(--font-sans); }
+  .mat-footer .mat-key { color: var(--muted-fg); display: block; margin-bottom: 3px; }
+  .mat-footer .mat-val { color: var(--brass); font-weight: 500; }
+
+  /* ─── SHOWROOM CTA BAND ─── */
+  .showroom-band {
+    position: relative; padding: 7rem 2rem; overflow: hidden;
+    background: var(--obsidian); text-align: center;
+  }
+  .showroom-band-bg {
+    position: absolute; inset: 0; z-index: 0;
+  }
+  .showroom-band-bg img { width: 100%; height: 100%; object-fit: cover; opacity: 0.15; mix-blend-mode: luminosity; }
+  .showroom-band-bg::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, var(--background), transparent, var(--background));
+  }
+  .showroom-band-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  .showroom-band h2 { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 300; letter-spacing: 0.12em; text-transform: uppercase; color: var(--foreground); }
+  .showroom-band p { font-size: 0.82rem; color: var(--muted-fg); margin-top: 1rem; line-height: 1.8; letter-spacing: 0.04em; }
+
+  /* ─── FORM STYLES ─── */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted-fg); font-family: var(--font-sans); }
+  .form-input, .form-select, .form-textarea {
+    background: var(--background); border: 1px solid var(--border);
+    color: var(--foreground); padding: 0.8rem 1rem;
+    font-size: 0.75rem; font-family: var(--font-sans); letter-spacing: 0.05em;
+    transition: border-color 0.3s; outline: none; width: 100%;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--brass); }
+  .form-input::placeholder, .form-textarea::placeholder { color: oklch(0.65 0.015 70 / 0.4); }
+  .form-textarea { resize: none; }
+  .form-box { background: var(--card); border: 1px solid var(--border); padding: 2.5rem; box-shadow: var(--shadow-elegant); }
+  .form-box-title {
+    font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--brass); font-family: var(--font-sans); font-weight: 500;
+    border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 2rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .form-note { background: var(--obsidian); border: 1px solid oklch(0.25 0.008 60 / 0.8); padding: 1rem; display: flex; gap: 0.8rem; border-radius: 0; }
+  .form-note p { font-size: 0.68rem; color: var(--muted-fg); line-height: 1.7; letter-spacing: 0.02em; }
+  .success-box {
+    background: var(--card); border: 1px solid var(--brass); padding: 3rem;
+    text-align: center; box-shadow: var(--shadow-elegant); max-width: 600px; margin: 0 auto;
+    animation: fadeUp 0.8s ease forwards;
+  }
+  .success-icon { width: 3rem; height: 3rem; border: 1px solid var(--brass); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--brass); margin: 0 auto 1.5rem; }
+  .success-title { font-family: var(--font-display); font-size: 1.8rem; font-weight: 300; letter-spacing: 0.1em; text-transform: uppercase; color: var(--foreground); }
+  .success-desc { font-size: 0.8rem; color: var(--muted-fg); line-height: 1.8; margin-top: 1rem; letter-spacing: 0.03em; }
+  .success-code { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass); font-family: monospace; margin-top: 1.5rem; }
+
+  /* ─── SHOWROOM CHAMBERS ─── */
+  .chamber-card { background: var(--card); border: 1px solid var(--border); overflow: hidden; box-shadow: var(--shadow-elegant); }
+  .chamber-img-wrap { aspect-ratio: 16/10; overflow: hidden; position: relative; }
+  .chamber-img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: luminosity; transition: mix-blend-mode 0.7s; }
+  .chamber-img-wrap:hover .chamber-img { mix-blend-mode: normal; }
+  .chamber-img-wrap::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 60%); }
+  .chamber-info { padding: 1.5rem; }
+  .chamber-name { font-family: var(--font-display); font-size: 1.4rem; font-weight: 300; letter-spacing: 0.08em; color: var(--foreground); }
+  .chamber-desc { font-size: 0.72rem; color: var(--muted-fg); line-height: 1.8; margin-top: 0.5rem; }
+  .chamber-focus { border-top: 1px solid oklch(0.25 0.008 60 / 0.4); padding-top: 0.8rem; margin-top: 1rem; display: flex; justify-content: space-between; font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; font-family: var(--font-sans); }
+  .chamber-focus span:first-child { color: var(--muted-fg); }
+  .chamber-focus span:last-child { color: var(--brass); font-weight: 500; }
+  .chamber-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; margin-top: 1.5rem; }
+  .chamber-tab { padding: 0.6rem; font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid var(--border); cursor: pointer; background: transparent; color: var(--muted-fg); font-family: var(--font-sans); transition: all 0.3s; }
+  .chamber-tab.active { border-color: var(--brass); color: var(--brass); }
+  .chamber-tab:not(.active):hover { color: var(--foreground); }
+
+  /* ─── ORDER TRACKING ─── */
+  .track-steps { display: flex; flex-direction: column; gap: 0; position: relative; }
+  .track-step { display: flex; gap: 1.5rem; padding-bottom: 2rem; position: relative; }
+  .track-step:last-child { padding-bottom: 0; }
+  .step-connector { display: flex; flex-direction: column; align-items: center; }
+  .step-node { width: 2.2rem; height: 2.2rem; border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--muted-fg); flex-shrink: 0; transition: all 0.5s; background: var(--card); }
+  .step-node.active { border-color: var(--brass); color: var(--brass); box-shadow: 0 0 20px oklch(0.78 0.13 70 / 0.3); }
+  .step-node.current { ring: 2px; outline: 2px solid var(--brass); outline-offset: 3px; }
+  .step-line { width: 1px; flex: 1; background: var(--border); margin: 4px 0; min-height: 2rem; }
+  .step-line.active { background: var(--brass); }
+  .step-body { padding-top: 4px; }
+  .step-title { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; color: var(--muted-fg); font-family: var(--font-sans); }
+  .step-title.active { color: var(--brass); }
+  .step-desc { font-size: 0.68rem; color: var(--muted-fg); line-height: 1.7; margin-top: 3px; letter-spacing: 0.02em; }
+  .track-result-box { background: var(--card); border: 1px solid var(--border); padding: 2rem; box-shadow: var(--shadow-elegant); }
+  .track-order-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; margin-bottom: 2rem; }
+  .track-meta-item span { font-size: 0.58rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted-fg); display: block; font-family: var(--font-sans); }
+  .track-meta-item strong { font-size: 0.85rem; font-family: monospace; color: var(--brass); font-weight: 600; }
+
+  /* ─── ACCOUNT / CHECKOUT ─── */
+  .order-card { background: var(--card); border: 1px solid var(--border); padding: 1.5rem; box-shadow: var(--shadow-elegant); }
+  .order-card-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1rem; }
+  .order-num { font-family: monospace; font-size: 0.9rem; color: var(--brass); font-weight: 600; }
+  .status-badge { padding: 3px 10px; font-size: 0.55rem; letter-spacing: 0.15em; text-transform: uppercase; font-family: var(--font-sans); font-weight: 600; border: 1px solid; display: inline-block; }
+  .status-unfulfilled { border-color: oklch(0.78 0.13 75 / 0.4); color: var(--brass); background: oklch(0.78 0.13 75 / 0.05); }
+  .status-transit { border-color: oklch(0.75 0.13 60 / 0.4); color: oklch(0.80 0.1 60); background: oklch(0.75 0.13 60 / 0.05); }
+  .status-delivered { border-color: oklch(0.65 0.15 150 / 0.4); color: oklch(0.70 0.15 150); background: oklch(0.65 0.15 150 / 0.05); }
+  .order-items { display: flex; flex-direction: column; gap: 0.5rem; }
+  .order-item { display: flex; justify-content: space-between; font-size: 0.72rem; }
+  .order-item span { color: var(--foreground); }
+  .order-item span em { color: var(--brass); font-style: normal; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; }
+  .order-item .order-price { font-family: monospace; color: var(--muted-fg); }
+  .order-total { border-top: 1px solid var(--border); padding-top: 0.8rem; margin-top: 0.8rem; display: flex; justify-content: space-between; }
+  .order-total span { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brass); font-weight: 600; }
+  .order-total strong { font-family: monospace; font-size: 1rem; color: var(--brass); }
+  .order-track-link { cursor: pointer; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--brass); background: none; border: none; font-family: var(--font-sans); font-weight: 500; display: flex; align-items: center; gap: 4px; padding: 0; margin-top: 0.8rem; transition: color 0.3s; }
+  .order-track-link:hover { color: var(--foreground); }
+
+  /* Checkout order summary */
+  .checkout-summary-item { display: flex; justify-content: space-between; padding: 0.8rem 0; border-bottom: 1px solid oklch(0.25 0.008 60 / 0.4); font-size: 0.72rem; }
+  .checkout-total-row { display: flex; justify-content: space-between; padding: 1rem 0 0; }
+
+  /* ─── ABOUT ─── */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } }
+  .about-img-box { aspect-ratio: 4/5; background: var(--obsidian); border: 1px solid var(--border); overflow: hidden; position: relative; }
+  .about-img-box img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: luminosity; }
+  .about-img-box::after { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.35); }
+  .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-top: 4rem; }
+  .value-card { background: var(--card); border: 1px solid var(--border); padding: 2rem; transition: border-color 0.3s; }
+  .value-card:hover { border-color: oklch(0.78 0.13 75 / 0.3); }
+  .value-icon { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
+  .value-icon-box { width: 2.5rem; height: 2.5rem; background: var(--obsidian); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--brass); }
+  .value-name { font-family: var(--font-display); font-size: 1.1rem; font-weight: 300; color: var(--foreground); letter-spacing: 0.06em; }
+  .value-desc { font-size: 0.72rem; color: var(--muted-fg); line-height: 1.8; }
+
+  /* ─── PAGE-LEVEL HERO BAND ─── */
+  .page-hero {
+    position: relative; padding: 5rem 2rem;
+    background: var(--obsidian); border-bottom: 1px solid var(--border);
+    text-align: center; overflow: hidden;
+  }
+  .page-hero-bg { position: absolute; inset: 0; }
+  .page-hero-bg img { width: 100%; height: 100%; object-fit: cover; opacity: 0.15; mix-blend-mode: luminosity; }
+  .page-hero-bg::after { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.7); }
+  .page-hero-content { position: relative; z-index: 1; }
+
+  /* ─── UTILITIES ─── */
+  .text-brass { color: var(--brass); }
+  .font-display { font-family: var(--font-display); }
+  .uppercase { text-transform: uppercase; }
+  .fade-in { animation: fadeUp 0.8s ease forwards; }
+  .mt-1 { margin-top: 0.5rem; } .mt-2 { margin-top: 1rem; } .mt-3 { margin-top: 1.5rem; } .mt-4 { margin-top: 2rem; }
+
+  @media (max-width: 640px) {
+    .hero { min-height: 75vh; }
+    .section { padding: 3rem 1rem; }
+    .product-grid { grid-template-columns: 1fr; }
+    .sim-controls { grid-template-columns: 1fr; }
+    .about-grid { gap: 2rem; }
+    .detail-col { gap: 1.2rem; }
+    .form-box { padding: 1.5rem; }
+    .header-inner { padding: 0 1rem; }
+    .drawer { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ HEADER ══════════════════ -->
+<header id="site-header">
+  <div class="header-inner">
+    <nav class="nav-links">
+      <a href="#" onclick="navigate('shop')">Collection</a>
+      <a href="#" onclick="navigate('about')">Atelier</a>
+      <a href="#" onclick="navigate('trade')">Trade</a>
+      <a href="#" onclick="navigate('showroom')">Showroom</a>
+    </nav>
+    <div class="logo" onclick="navigate('home')">
+      <span class="logo-name">Maison Noir</span>
+      <span class="logo-sub">Luxury Bath Atelier</span>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" onclick="navigate('account')" title="Account">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+      <button class="icon-btn" onclick="navigate('wishlist')" title="Wishlist" id="wish-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="badge" id="wish-badge">0</span>
+      </button>
+      <button class="icon-btn" onclick="openCart()" title="Cart" id="cart-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="badge" id="cart-badge">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════ CART DRAWER ══════════════════ -->
+<div class="overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="drawer" id="cart-drawer">
+  <div class="drawer-header">
+    <span class="drawer-title">Your Selection</span>
+    <button class="close-btn" onclick="closeCart()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="cart-body"></div>
+  <div id="cart-footer"></div>
+</div>
+
+<!-- ══════════════════ MAIN APP ══════════════════ -->
+<main id="app"></main>
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <span class="footer-brand">Maison Noir</span>
+      <div style="height:1px;width:3rem;background:var(--brass);margin-bottom:1.2rem;"></div>
+      <p>Curators of fine copper, stone, and metallurgic bath elements. Each piece crafted to exist as a sculptural vitrine in private sanctuaries.</p>
+      <p style="color:var(--brass);font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:500;">Est. 2026 · Atelier</p>
+    </div>
+    <div class="footer-col">
+      <h4>The Collection</h4>
+      <a href="#" onclick="navigate('shop')">All Products</a>
+      <a href="#" onclick="navigate('shop','bathtub')">Bathtubs</a>
+      <a href="#" onclick="navigate('shop','basin')">Vessel & Pedestal Basins</a>
+      <a href="#" onclick="navigate('showroom')">Showroom Locations</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact & Support</h4>
+      <p><strong style="color:var(--foreground)">Atelier Address:</strong><br/>Maison Noir Gallery, Colaba Arts District,<br/>Mumbai, MH 400001</p>
+      <p><strong style="color:var(--foreground)">Direct Line:</strong> +91 22 8820 9000</p>
+      <p><strong style="color:var(--foreground)">Inquiries:</strong> concierge@maisonnoir.co</p>
+    </div>
+    <div class="footer-col">
+      <h4>Private Correspondence</h4>
+      <p>Subscribe for previews of new material releases and private exhibition viewings.</p>
+      <form onsubmit="handleNewsletterSubmit(event)" style="margin-top:1rem;">
+        <input type="email" required placeholder="Enter your email" id="nl-email" style="width:100%;background:transparent;border:none;border-bottom:1px solid var(--border);padding:0.6rem 0;color:var(--foreground);font-size:0.72rem;letter-spacing:0.1em;outline:none;margin-bottom:0.8rem;" />
+        <button type="submit" id="nl-btn" style="width:100%;background:var(--graphite);border:1px solid var(--border);color:var(--foreground);padding:0.7rem;font-size:0.62rem;letter-spacing:0.25em;text-transform:uppercase;cursor:pointer;font-family:var(--font-sans);transition:all 0.4s;">Request Access</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <span>© 2026 Maison Noir. All rights reserved.</span>
+    <div style="display:flex;gap:1.5rem;">
+      <span style="cursor:pointer;">Privacy</span>
+      <span style="cursor:pointer;">Terms</span>
+      <span style="cursor:pointer;" onclick="navigate('trade')">Trade Portal</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════════
+const IMG_BASE = 'C:/Users/prasa/.gemini/antigravity/brain/00d618ee-349d-4125-9f8e-76ca35aefbd7';
+const products = [
+  {
+    id:'prod_1', title:'Noir Copper Soaking Tub', handle:'noir-copper-soaking-tub',
+    price:385000, img:`${IMG_BASE}/noir_copper_soaking_tub_1782626177744.png`,
+    category:'bathtub',
+    finishes:['Aged Copper','Polished Nickel','Antique Brass','Verdigris'],
+    desc:'Individually hand-beaten from heavy-gauge copper sheets, this deep soaking tub features a rich organic exterior patina contrasted with a warm burnished interior. Designed to hold heat exceptionally and age with cinematic grace.',
+    details:['Hand-crafted by master coppersmiths','Excellent heat retention, cooling slowly vs cast iron','Treated with high-durability wax coating','Standard waste outlet alignment'],
+    dims:'1700mm (L) × 720mm (W) × 680mm (H)', weight:'48 kg'
+  },
+  {
+    id:'prod_2', title:'Obsidian Slipper Bath', handle:'obsidian-slipper-bath',
+    price:295000, img:`${IMG_BASE}/obsidian_slipper_bath_1782626194919.png`,
+    category:'bathtub',
+    finishes:['Obsidian Stone','Nero Marquina Marble','Carrara Marble'],
+    desc:'Carved from a single block of volcanic obsidian-toned stone resin, this slipper bath exhibits organic curves with a dramatic high-back silhouette. Hand-polished to a velvety semi-matte finish — a sculptural monolith.',
+    details:['Cast from durable solid stone resin','Ergonomic high-back design for neck support','Resistant to scratching, staining & thermal shock','Integrated hidden overflow channel'],
+    dims:'1650mm (L) × 800mm (W) × 820mm (H)', weight:'110 kg'
+  },
+  {
+    id:'prod_3', title:'Lumière Nickel Bateau', handle:'lumiere-nickel-bateau',
+    price:425000, img:`${IMG_BASE}/lumiere_nickel_bateau_1782626210401.png`,
+    category:'bathtub',
+    finishes:['Polished Nickel','Aged Copper','Brushed Brass','Chrome'],
+    desc:'An iconic double-ended bateau bathtub featuring a mirror-like polished nickel cladding over a heavy cast iron core. This piece reflects ambient candlelight across its curved surface, creating a luminous centerpiece.',
+    details:['Heavy cast iron body with vitreous enamel interior','Exterior hand-finished in mirror-polished nickel','Suitable for wall-mounted or deck-standing mixers','Classic double-ended design'],
+    dims:'1720mm (L) × 710mm (W) × 700mm (H)', weight:'135 kg'
+  },
+  {
+    id:'prod_4', title:'Atelier Brass Vessel Basin', handle:'atelier-brass-vessel-basin',
+    price:68000, img:`${IMG_BASE}/atelier_brass_vessel_1782626223143.png`,
+    category:'basin',
+    finishes:['Antique Brass','Polished Nickel','Brushed Copper'],
+    desc:'A circular vessel basin hand-beaten from premium solid brass. Detailed hammer marks create a tactile surface that plays beautifully under directional spotlights, developing rich character unique to its environment.',
+    details:['Solid brass with living finish','Countertop installation with pre-drilled drain clearance','Hand-beaten hammering marks for unique texture','Clean rim-less design'],
+    dims:'400mm (Ø) × 140mm (H)', weight:'8.5 kg'
+  },
+  {
+    id:'prod_5', title:'Nero Marquina Pedestal Basin', handle:'nero-marquina-pedestal-basin',
+    price:145000, img:`${IMG_BASE}/nero_marquina_pedestal_1782626237992.png`,
+    category:'basin',
+    finishes:['Nero Marquina Marble','Carrara White','Calacatta Viola'],
+    desc:'Carved from selected blocks of authentic Nero Marquina marble, this pedestal basin features bold dramatic white veining across a midnight black background — structure and sculpture combined.',
+    details:['Hand-carved from Grade-A Spanish marble','Honed semi-matte finish, sealed for moisture resistance','Concealed back-entry pipework','Monolithic floor-standing installation'],
+    dims:'450mm (Ø) × 850mm (H)', weight:'85 kg'
+  },
+  {
+    id:'prod_6', title:'Fluted Ivory Porcelain Basin', handle:'fluted-ivory-porcelain-basin',
+    price:42000, img:`${IMG_BASE}/fluted_ivory_porcelain_1782626255116.png`,
+    category:'basin',
+    finishes:['Ivory Porcelain','Matte Obsidian','Celadon Sage'],
+    desc:'Featuring delicate vertically-fluted exterior ridges, crafted from fine-grained kaolin clay fired at 1300°C. The warm ivory glaze provides a satin sheen that resists scratching and captures shadows elegantly.',
+    details:['High-fired vitreous porcelain','Fluted exterior with smooth easy-clean interior','Slim-profile hairline edges','Standard countertop mounting'],
+    dims:'420mm (L) × 420mm (W) × 130mm (H)', weight:'6.2 kg'
+  }
+];
+
+// ═══════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════
+function loadState() {
+  try { return JSON.parse(localStorage.getItem('mn-state') || '{}'); } catch { return {}; }
+}
+function saveState(s) { localStorage.setItem('mn-state', JSON.stringify(s)); }
+
+let state = Object.assign({ cart:[], wishlist:[], orders:[] }, loadState());
+let currentPage = 'home';
+let currentProductHandle = null;
+let shopFilter = null;
+let shopSort = 'featured';
+
+function persist() { saveState({ cart: state.cart, wishlist: state.wishlist, orders: state.orders }); updateBadges(); }
+
+function fmtINR(n) { return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n); }
+
+// ═══════════════════════════════════════════════════════════
+// ROUTER
+// ═══════════════════════════════════════════════════════════
+function navigate(page, param) {
+  currentPage = page;
+  if (param) currentProductHandle = param;
+  if (page === 'shop') shopFilter = param || null;
+  window.scrollTo(0,0);
+  render();
+}
+
+function render() {
+  const app = document.getElementById('app');
+  switch(currentPage) {
+    case 'home': app.innerHTML = renderHome(); break;
+    case 'shop': app.innerHTML = renderShop(); break;
+    case 'product': app.innerHTML = renderProduct(); break;
+    case 'about': app.innerHTML = renderAbout(); break;
+    case 'trade': app.innerHTML = renderTrade(); break;
+    case 'showroom': app.innerHTML = renderShowroom(); break;
+    case 'wishlist': app.innerHTML = renderWishlist(); break;
+    case 'account': app.innerHTML = renderAccount(); break;
+    case 'track-order': app.innerHTML = renderTrackOrder(); break;
+    default: app.innerHTML = renderHome();
+  }
+  // Init interactive elements
+  setTimeout(() => {
+    if (currentPage === 'product') initProductPage();
+    if (currentPage === 'showroom') initShowroomChambers();
+    if (currentPage === 'account' && state.cart.length > 0) initCheckout();
+    if (currentPage === 'track-order') initTrackOrder();
+  }, 10);
+}
+
+// ═══════════════════════════════════════════════════════════
+// CART
+// ═══════════════════════════════════════════════════════════
+function openCart() { document.getElementById('cart-overlay').classList.add('open'); document.getElementById('cart-drawer').classList.add('open'); renderCartDrawer(); }
+function closeCart() { document.getElementById('cart-overlay').classList.remove('open'); document.getElementById('cart-drawer').classList.remove('open'); }
+
+function addToCart(productId, finish) {
+  const p = products.find(x => x.id === productId);
+  if (!p) return;
+  const key = productId + '|' + finish;
+  const existing = state.cart.find(x => x.key === key);
+  if (existing) existing.qty++;
+  else state.cart.push({ key, productId, finish, qty: 1 });
+  persist(); renderCartDrawer(); openCart();
+  confettiBurst();
+}
+
+function removeFromCart(key) { state.cart = state.cart.filter(x => x.key !== key); persist(); renderCartDrawer(); }
+function updateQty(key, delta) {
+  const item = state.cart.find(x => x.key === key);
+  if (!item) return;
+  item.qty = Math.max(1, item.qty + delta);
+  persist(); renderCartDrawer();
+}
+
+function renderCartDrawer() {
+  const body = document.getElementById('cart-body');
+  const footer = document.getElementById('cart-footer');
+  if (!state.cart.length) {
+    body.innerHTML = `<div class="drawer-empty"><p>No pieces selected yet</p><br/><span onclick="closeCart();navigate('shop')" style="cursor:pointer;font-size:0.68rem;color:var(--brass);letter-spacing:0.15em;text-transform:uppercase;">Explore Collection</span></div>`;
+    footer.innerHTML = '';
+    return;
+  }
+  const subtotal = state.cart.reduce((a,c) => { const p = products.find(x=>x.id===c.productId); return a + (p?.price||0)*c.qty; }, 0);
+  body.innerHTML = state.cart.map(item => {
+    const p = products.find(x=>x.id===item.productId);
+    if (!p) return '';
+    return `<div class="cart-item">
+      <img class="cart-img" src="${p.img}" onerror="this.style.background='var(--graphite)'" alt="${p.title}" />
+      <div class="cart-item-info">
+        <div>
+          <div class="cart-item-name">${p.title}</div>
+          <div class="cart-item-finish">${item.finish}</div>
+        </div>
+        <div class="qty-row">
+          <div class="qty-ctrl">
+            <button class="qty-btn" onclick="updateQty('${item.key}',-1)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+            <span class="qty-num">${item.qty}</span>
+            <button class="qty-btn" onclick="updateQty('${item.key}',1)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.5rem;">
+            <span class="item-total">${fmtINR(p.price*item.qty)}</span>
+            <button class="remove-btn" onclick="removeFromCart('${item.key}')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  footer.innerHTML = `<div class="drawer-footer">
+    <div class="subtotal-row"><span class="subtotal-label">Estimated Subtotal</span><span class="subtotal-val">${fmtINR(subtotal)}</span></div>
+    <p class="checkout-note">Tax and shipping calculated at checkout. Shipping is custom crated and fully insured worldwide.</p>
+    <button class="btn-checkout" onclick="closeCart();navigate('account')">Proceed to Checkout <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+  </div>`;
+}
+
+function updateBadges() {
+  const cartCount = state.cart.reduce((a,c) => a+c.qty, 0);
+  const wishCount = state.wishlist.length;
+  const cb = document.getElementById('cart-badge');
+  const wb = document.getElementById('wish-badge');
+  if (cb) { cb.textContent = cartCount; cb.style.display = cartCount > 0 ? 'flex' : 'none'; }
+  if (wb) { wb.textContent = wishCount; wb.style.display = wishCount > 0 ? 'flex' : 'none'; }
+}
+
+function toggleWishlist(handle) {
+  const idx = state.wishlist.indexOf(handle);
+  if (idx > -1) state.wishlist.splice(idx,1);
+  else { state.wishlist.push(handle); confettiBurst(15); }
+  persist();
+}
+
+// ═══════════════════════════════════════════════════════════
+// HOME
+// ═══════════════════════════════════════════════════════════
+function renderHome() {
+  const featured = products.slice(0,3);
+  const materials = [
+    { num:'01', title:'Obsidian Stone', desc:'Carved from monolithic blocks of volcanic-infused resin, hand-polished to a matte, non-reflective slate texture.', patina:'Velvety semi-matte black' },
+    { num:'02', title:'Hand-Beaten Copper', desc:'Forged from heavy-gauge copper sheets, hammer-pitted to capture flickering candlelight and ambient tungsten warmth.', patina:'Living finish that deepens with use' },
+    { num:'03', title:'Mirror-Polished Nickel', desc:'Double-ended iron cores cladded with pure nickel sheet, polished to reflect shadows and metallic fire.', patina:'Warm silver mirror sheen' }
+  ];
+  return `
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="${products[0].img}" onerror="this.style.display='none'" alt="Maison Noir Hero" />
+    </div>
+    <div class="hero-content">
+      <span class="eyebrow">Now Exhibiting</span>
+      <div class="brass-bar"></div>
+      <h1>The Sanctuary of<br/><em>Obsidian &amp; Metal</em></h1>
+      <p>Bespoke bathtubs and master-crafted basins built to exist as sculptural centerpieces in dark-luxury bathroom galleries.</p>
+      <div class="cta-group">
+        <button class="btn-primary" onclick="navigate('shop')">Enter the Atelier <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+        <button class="btn-outline" onclick="navigate('showroom')">Reserve Viewing</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <div class="manifesto">
+    <span class="eyebrow">Our Ethos</span>
+    <div class="brass-bar" style="margin-bottom:2rem;"></div>
+    <blockquote>"We do not build plumbing fixtures. We design silent, heavy monoliths of copper, brass, and hand-carved stone that anchor the gravity of a room."</blockquote>
+    <cite>— Maison Noir Atelier, Mumbai</cite>
+  </div>
+
+  <!-- FEATURED PIECES -->
+  <section class="section" style="background:oklch(0.13 0.005 60 / 0.3);border-bottom:1px solid var(--border);">
+    <div class="section-inner">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:3rem;">
+        <div>
+          <span class="eyebrow">Curated Pieces</span>
+          <div class="brass-bar" style="margin:1rem 0 0;"></div>
+          <h2 class="section-title" style="text-align:left;margin-top:1.5rem;">The Core Catalogue</h2>
+        </div>
+        <button onclick="navigate('shop')" style="font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--brass);background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:0.4rem;font-family:var(--font-sans);font-weight:500;transition:color 0.3s;" onmouseover="this.style.color='var(--foreground)'" onmouseout="this.style.color='var(--brass)'">
+          Explore Full Collection <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+      <div class="product-grid">
+        ${featured.map(p => renderProductCard(p)).join('')}
+      </div>
+    </div>
+  </section>
+
+  <!-- MATERIALS -->
+  <section class="section" style="border-bottom:1px solid var(--border);">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="eyebrow">Atelier Philosophy</span>
+        <div class="brass-bar"></div>
+        <h2 class="section-title">Chamber of Finishes</h2>
+        <p class="section-subtitle">Our materials are selected for how they decay and patina under hand-craftsmanship and warm water.</p>
+      </div>
+      <div class="materials-grid">
+        ${materials.map(m => `
+        <div class="material-card">
+          <div>
+            <div class="mat-num">${m.num}</div>
+            <div class="mat-title">${m.title}</div>
+            <div class="mat-desc">${m.desc}</div>
+          </div>
+          <div class="mat-footer">
+            <span class="mat-key">Standard Patina:</span>
+            <span class="mat-val">${m.patina}</span>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOWROOM CTA -->
+  <div class="showroom-band">
+    <div class="showroom-band-bg">
+      <img src="${products[2].img}" onerror="this.style.display='none'" alt="Showroom" />
+    </div>
+    <div class="showroom-band-content">
+      <svg style="color:var(--brass);margin:0 auto 1rem;display:block;" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+      <span class="eyebrow">Exhibition Showrooms</span>
+      <h2 class="showroom-band h2" style="font-family:var(--font-display);font-size:clamp(1.8rem,4vw,3rem);font-weight:300;letter-spacing:0.12em;text-transform:uppercase;color:var(--foreground);margin-top:1rem;">Book a Private Viewing<br/>at the Gallery</h2>
+      <p class="showroom-band p" style="font-size:0.85rem;color:var(--muted-fg);margin-top:1rem;line-height:1.8;letter-spacing:0.03em;">Experience the tactile coldness of hand-carved Nero Marquina marble and the warm glow of candlelit nickel bateau baths in our flagship atelier showroom in Colaba, Mumbai.</p>
+      <div style="margin-top:2.5rem;">
+        <button class="btn-primary" onclick="navigate('showroom')">Book Showroom Visit <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// PRODUCT CARD
+// ═══════════════════════════════════════════════════════════
+function renderProductCard(p) {
+  return `<div class="product-card" onclick="navigate('product','${p.handle}');currentProductHandle='${p.handle}'">
+    <div class="product-img-wrap">
+      <img class="product-img" src="${p.img}" onerror="this.style.background='var(--graphite)'" alt="${p.title}" loading="lazy" />
+    </div>
+    <div class="product-info">
+      <div class="product-info-top">
+        <span class="product-name">${p.title}</span>
+        <span class="product-price">${fmtINR(p.price)}</span>
+      </div>
+      <p class="product-desc">${p.desc.slice(0,110)}...</p>
+      <div class="product-footer">
+        <span class="product-cat">${p.category}</span>
+        <span class="product-cta">View Piece <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// SHOP
+// ═══════════════════════════════════════════════════════════
+function renderShop() {
+  let filtered = [...products];
+  if (shopFilter) filtered = filtered.filter(p => p.category === shopFilter);
+  if (shopSort === 'price-asc') filtered.sort((a,b) => a.price - b.price);
+  if (shopSort === 'price-desc') filtered.sort((a,b) => b.price - a.price);
+
+  return `
+  <div class="page-hero">
+    <div class="page-hero-bg"><img src="${products[1].img}" onerror="this.style.display='none'" alt="" /></div>
+    <div class="page-hero-content">
+      <span class="eyebrow">The Atelier Catalog</span>
+      <div class="brass-bar"></div>
+      <h1 class="section-title">Bespoke Elements</h1>
+      <p class="section-subtitle" style="max-width:500px;margin:0.8rem auto 0;">Browse our limited selection of copper, polished metal, and hand-carved stone fixtures engineered to endure.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="section-inner">
+      <div class="filter-bar">
+        <div class="filter-tabs">
+          <button class="filter-tab ${!shopFilter?'active':''}" onclick="shopFilter=null;render()">All Pieces</button>
+          <button class="filter-tab ${shopFilter==='bathtub'?'active':''}" onclick="shopFilter='bathtub';render()">Bathtubs</button>
+          <button class="filter-tab ${shopFilter==='basin'?'active':''}" onclick="shopFilter='basin';render()">Basins</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.8rem;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--brass)" stroke-width="2"><line x1="21" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="21" y1="18" x2="3" y2="18"/></svg>
+          <span style="font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted-fg);">Sort By:</span>
+          <select class="sort-select" onchange="shopSort=this.value;render()">
+            <option value="featured" ${shopSort==='featured'?'selected':''}>Curated Order</option>
+            <option value="price-asc" ${shopSort==='price-asc'?'selected':''}>Price: Low to High</option>
+            <option value="price-desc" ${shopSort==='price-desc'?'selected':''}>Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+      <div class="product-grid fade-in">
+        ${filtered.map(p => renderProductCard(p)).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// PRODUCT DETAIL
+// ═══════════════════════════════════════════════════════════
+let activeFinish, activeAngle, activeLighting;
+function renderProduct() {
+  const p = products.find(x => x.handle === currentProductHandle);
+  if (!p) return `<div style="text-align:center;padding:8rem 2rem;"><p style="color:var(--muted-fg);font-size:0.8rem;letter-spacing:0.2em;text-transform:uppercase;">Product not found</p><br/><button onclick="navigate('shop')" style="color:var(--brass);background:none;border:none;cursor:pointer;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;font-family:var(--font-sans);">Return to Collection</button></div>`;
+  const isSaved = state.wishlist.includes(p.handle);
+  activeFinish = p.finishes[0]; activeAngle = 'front'; activeLighting = 'vitrine';
+
+  return `<section class="section">
+    <div class="section-inner">
+      <!-- Breadcrumb -->
+      <div class="product-breadcrumb" style="margin-bottom:2rem;">
+        <a onclick="navigate('home')">Home</a><span>/</span>
+        <a onclick="navigate('shop')">Collection</a><span>/</span>
+        <span style="color:var(--foreground);">${p.title}</span>
+      </div>
+
+      <div class="detail-layout">
+        <!-- LEFT: Visualizer -->
+        <div>
+          <div class="visualizer-box" id="viz-box">
+            <div class="light-vitrine" id="light-vitrine"></div>
+            <div class="light-candle" id="light-candle" style="opacity:0;"></div>
+            <div class="light-tungsten" id="light-tungsten" style="opacity:0;"></div>
+            <img class="viz-img" id="viz-img" src="${p.img}" onerror="this.style.background='var(--graphite)'" alt="${p.title}" />
+            <div class="sim-visitor" id="sim-visitor">
+              <svg viewBox="0 0 100 200" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="28" r="16"/><path d="M50 48c-14 0-24 10-24 24v42h10v68h14v-68h4v68h14v-68h10V72c0-14-10-24-24-24z"/>
+              </svg>
+              <div class="sim-label">Atelier Visitor</div>
+            </div>
+            <div class="viz-overlay-badge">
+              <div class="viz-badge-label">
+                <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                LIVE SIMULATION
+              </div>
+              <span class="viz-badge-finish" id="viz-finish-label">PATINA: ${p.finishes[0]}</span>
+            </div>
+            <div class="viz-angle-label" id="viz-angle-label">Front Editorial</div>
+          </div>
+
+          <!-- Simulator Console -->
+          <div class="sim-console">
+            <h4>Atelier Simulator Console</h4>
+            <div class="sim-controls">
+              <div class="sim-group">
+                <label>View Angle</label>
+                <div class="sim-btns">
+                  <button class="sim-btn active" id="angle-front" onclick="setAngle('front')">Front</button>
+                  <button class="sim-btn" id="angle-closeup" onclick="setAngle('closeup')">Grain</button>
+                  <button class="sim-btn" id="angle-showroom" onclick="setAngle('showroom')">Gallery</button>
+                </div>
+              </div>
+              <div class="sim-group">
+                <label>Sanctuary Lighting</label>
+                <div class="sim-btns">
+                  <button class="sim-btn active" id="light-vitrine-btn" onclick="setLighting('vitrine')">Vitrine</button>
+                  <button class="sim-btn" id="light-candle-btn" onclick="setLighting('candle')">Candle</button>
+                  <button class="sim-btn" id="light-tungsten-btn" onclick="setLighting('tungsten')">Tungsten</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Info -->
+        <div class="detail-col">
+          <div>
+            <span class="detail-cat">${p.category} · ${p.id}</span>
+            <h1 class="detail-title">${p.title}</h1>
+          </div>
+          <div class="divider"></div>
+          <div>
+            <span class="detail-price">${fmtINR(p.price)}<small>incl. duties</small></span>
+          </div>
+          <p class="detail-desc">${p.desc}</p>
+          <div class="divider"></div>
+
+          <!-- Finish Selector -->
+          <div>
+            <span class="finish-label">Select Bespoke Finish</span>
+            <div class="finish-grid" id="finish-grid">
+              ${p.finishes.map((f,i) => `<button class="finish-btn ${i===0?'active':''}" onclick="selectFinish('${f}','${p.handle}')" id="finish-${f.replace(/\s/g,'_')}">${f}</button>`).join('')}
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="action-row">
+            <button class="btn-cart" onclick="addToCart('${p.id}', activeFinish)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              Acquire Piece
+            </button>
+            <button class="btn-wish ${isSaved?'active':''}" id="wish-toggle" onclick="doWishToggle('${p.handle}')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="${isSaved?'currentColor':'none'}" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </div>
+
+          <!-- Tabs -->
+          <div>
+            <div class="tabs-nav">
+              <button class="tab-btn active" id="tab-specs" onclick="switchTab('specs')">Specifications</button>
+              <button class="tab-btn" id="tab-craft" onclick="switchTab('craft')">Craftsmanship</button>
+              <button class="tab-btn" id="tab-shipping" onclick="switchTab('shipping')">Shipping</button>
+            </div>
+            <div style="padding-top:1.2rem;">
+              <div class="tab-content" id="tab-content-specs">
+                <div class="spec-row"><span class="spec-key">Dimensions</span><span>${p.dims}</span></div>
+                <div class="spec-row"><span class="spec-key">Weight</span><span>${p.weight}</span></div>
+                <div class="spec-row"><span class="spec-key">Standard Outflow</span><span>50mm standard alignment</span></div>
+              </div>
+              <div class="tab-content" id="tab-content-craft" style="display:none;">
+                <ul style="list-style:disc;padding-left:1.2rem;display:flex;flex-direction:column;gap:0.5rem;">
+                  ${p.details.map(d => `<li>${d}</li>`).join('')}
+                </ul>
+              </div>
+              <div class="tab-content" id="tab-content-shipping" style="display:none;">
+                <p>Maison Noir fixtures are heavy-crated and fully insured. Delivery times range 4–6 weeks from order approval as each selection is prepared with custom patina hand-coat.</p>
+                <p style="margin-top:0.8rem;color:var(--brass);font-size:0.62rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;display:flex;align-items:center;gap:0.4rem;">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  Secured Global Logistics · Mumbai Warehouse
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function initProductPage() {}
+
+function selectFinish(finish, handle) {
+  activeFinish = finish;
+  const p = products.find(x => x.handle === handle);
+  if (!p) return;
+  p.finishes.forEach(f => {
+    const btn = document.getElementById('finish-' + f.replace(/\s/g,'_'));
+    if (btn) { btn.classList.toggle('active', f === finish); }
+  });
+  const label = document.getElementById('viz-finish-label');
+  if (label) label.textContent = 'PATINA: ' + finish;
+}
+
+function setAngle(angle) {
+  activeAngle = angle;
+  ['front','closeup','showroom'].forEach(a => {
+    const btn = document.getElementById('angle-'+a);
+    if (btn) btn.classList.toggle('active', a === angle);
+  });
+  const img = document.getElementById('viz-img');
+  const lbl = document.getElementById('viz-angle-label');
+  const visitor = document.getElementById('sim-visitor');
+  if (img) {
+    if (angle === 'closeup') img.style.transform = 'scale(1.4) translate(-5%, 5%)';
+    else if (angle === 'showroom') img.style.transform = 'scale(0.75)';
+    else img.style.transform = 'scale(1)';
+  }
+  if (lbl) {
+    lbl.textContent = angle === 'front' ? 'Front Editorial' : angle === 'closeup' ? 'Detail Close-up (1.4×)' : 'Sanctuary Showroom Preview';
+  }
+  if (visitor) visitor.classList.toggle('visible', angle === 'showroom');
+}
+
+function setLighting(l) {
+  activeLighting = l;
+  ['vitrine','candle','tungsten'].forEach(x => {
+    const btn = document.getElementById('light-'+x+'-btn');
+    const el = document.getElementById('light-'+x);
+    if (btn) btn.classList.toggle('active', x === l);
+    if (el) el.style.opacity = x === l ? '1' : '0';
+  });
+  const img = document.getElementById('viz-img');
+  if (img) {
+    if (l === 'candle') img.style.filter = 'brightness(0.85) contrast(1.1) sepia(0.3) saturate(1.2)';
+    else if (l === 'tungsten') img.style.filter = 'brightness(0.9) hue-rotate(15deg) saturate(1.1)';
+    else img.style.filter = 'brightness(0.8) contrast(1.2) saturate(0.9) grayscale(0.15)';
+  }
+}
+
+function switchTab(tab) {
+  ['specs','craft','shipping'].forEach(t => {
+    const btn = document.getElementById('tab-'+t);
+    const content = document.getElementById('tab-content-'+t);
+    if (btn) btn.classList.toggle('active', t === tab);
+    if (content) content.style.display = t === tab ? 'block' : 'none';
+  });
+}
+
+function doWishToggle(handle) {
+  toggleWishlist(handle);
+  const btn = document.getElementById('wish-toggle');
+  const isSaved = state.wishlist.includes(handle);
+  if (btn) {
+    btn.classList.toggle('active', isSaved);
+    btn.querySelector('svg').setAttribute('fill', isSaved ? 'currentColor' : 'none');
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// ABOUT
+// ═══════════════════════════════════════════════════════════
+function renderAbout() {
+  return `
+  <div class="page-hero">
+    <div class="page-hero-bg"><img src="${products[1].img}" onerror="this.style.display='none'" alt="" /></div>
+    <div class="page-hero-content">
+      <span class="eyebrow">The Atelier Story</span>
+      <div class="brass-bar"></div>
+      <h1 class="section-title">Maison Noir</h1>
+      <p class="section-subtitle" style="max-width:500px;margin:0.8rem auto 0;">Founded with a singular commitment: to elevate the bathroom into a museum-grade gallery.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-img-box"><img src="${products[3].img}" onerror="this.style.background='var(--graphite)'" alt="Atelier Craft" /></div>
+        <div>
+          <span class="eyebrow">Our Foundations</span>
+          <h2 class="section-title" style="text-align:left;margin-top:1.5rem;">Heavy Metal<br/>&amp; Raw Stone</h2>
+          <div style="height:1px;width:4rem;background:var(--brass);margin:1.5rem 0;"></div>
+          <p style="font-size:0.82rem;color:var(--muted-fg);line-height:1.9;letter-spacing:0.03em;margin-bottom:1.2rem;">Established in Mumbai, Maison Noir emerged from a collaboration between high-end architectural designers and heritage copper forgers. Frustrated by sterile, light-coloured porcelain dominating modern bathrooms, we set out to build a darker, moodier, and more tactile visual vocabulary.</p>
+          <p style="font-size:0.82rem;color:var(--muted-fg);line-height:1.9;letter-spacing:0.03em;margin-bottom:1.2rem;">Every copper bathtub is individually hand-beaten in our workshops in India, taking over 120 hours of concentrated hammer-work to achieve its distinct pitting and patina. Our Nero Marquina pedestal basins are sourced from hand-selected blocks, carved carefully by stone-masons who respect the sweep of marble veins.</p>
+          <p style="font-size:0.82rem;color:var(--muted-fg);line-height:1.9;letter-spacing:0.03em;">Maison Noir stands as a deliberate rebellion against mass-production. We create fixtures that assert their own weight and tell stories of metallurgical craft.</p>
+        </div>
+      </div>
+      <div class="values-grid">
+        ${[
+          {icon:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`, name:'Metallurgic Craft', desc:'Our coppersmiths pit, heat-treat, and hand-wax each sheet, developing living patinas that capture shadows and candle reflections.'},
+          {icon:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`, name:'Organic Monoliths', desc:'We carve stone and cast mineral compounds in clean, massive designs that emphasize weight, gravity, and presence.'},
+          {icon:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`, name:'Custom Engineering', desc:'We integrate modern internal overflow channels and standard dimensions to ensure seamless installation inside premium spaces.'}
+        ].map(v => `
+        <div class="value-card">
+          <div class="value-icon">
+            <div class="value-icon-box">${v.icon}</div>
+            <span class="value-name">${v.name}</span>
+          </div>
+          <p class="value-desc">${v.desc}</p>
+        </div>`).join('')}
+      </div>
+    </div>
+  </section>
+  <section class="section" style="text-align:center;border-top:1px solid var(--border);padding-top:4rem;padding-bottom:4rem;">
+    <div class="section-inner" style="max-width:700px;margin:0 auto;">
+      <h2 class="section-title">Sanctuary is a personal dialogue</h2>
+      <p style="font-size:0.82rem;color:var(--muted-fg);margin:1.5rem auto;line-height:1.9;letter-spacing:0.03em;max-width:500px;">If you are an interior architect or designer building bespoke private homes, explore our trade portal or schedule a private physical viewing at our Colaba gallery showroom.</p>
+      <div class="cta-group" style="justify-content:center;">
+        <button class="btn-primary" onclick="navigate('trade')">Apply for Trade Access</button>
+        <button class="btn-outline" onclick="navigate('showroom')">Book Gallery Visit</button>
+      </div>
+    </div>
+  </section>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// TRADE
+// ═══════════════════════════════════════════════════════════
+function renderTrade() {
+  return `
+  <section class="section">
+    <div class="section-inner" style="max-width:800px;margin:0 auto;">
+      <div class="section-header">
+        <span class="eyebrow">Architect &amp; Designer Program</span>
+        <div class="brass-bar"></div>
+        <h1 class="section-title">Trade Portal</h1>
+        <p class="section-subtitle">Register your practice to unlock private commissions, custom specifications, and trade pricing.</p>
+      </div>
+      <div id="trade-form-container">
+        <div class="form-box">
+          <div class="form-box-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Studio Intake Details
+          </div>
+          <form onsubmit="submitTrade(event)" class="form-grid">
+            <div class="form-group"><label class="form-label">First Name *</label><input class="form-input" type="text" required id="t-fname" /></div>
+            <div class="form-group"><label class="form-label">Last Name *</label><input class="form-input" type="text" required id="t-lname" /></div>
+            <div class="form-group"><label class="form-label">Design Studio / Company *</label><input class="form-input" type="text" required id="t-company" /></div>
+            <div class="form-group"><label class="form-label">Portfolio URL *</label><input class="form-input" type="url" required placeholder="https://studio.com" id="t-website" /></div>
+            <div class="form-group"><label class="form-label">COA License / GSTIN *</label><input class="form-input" type="text" required placeholder="COA No. or GSTIN" id="t-license" /></div>
+            <div class="form-group"><label class="form-label">Business Email *</label><input class="form-input" type="email" required id="t-email" /></div>
+            <div class="form-group full"><label class="form-label">Primary Project Focus</label><select class="form-select" id="t-scope"><option value="residential">Luxury Residential Development</option><option value="hospitality">High-end Hospitality (Hotels/Spas)</option><option value="yachts">Superyacht / Marine Design</option><option value="commercial">Bespoke Commercial Showrooms</option></select></div>
+            <div class="form-group full"><label class="form-label">Sanctuary Project Description</label><textarea class="form-textarea" rows="4" placeholder="Share details of active projects where Maison Noir pieces are contemplated..." id="t-notes"></textarea></div>
+            <div class="form-group full">
+              <div class="form-note">
+                <svg width="16" height="16" style="color:var(--brass);flex-shrink:0;margin-top:2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <p>Approval requires verification of architectural practice. Credentials are validated against the Council of Architecture register. Private CAD/BIM downloads are granted post-activation.</p>
+              </div>
+            </div>
+            <div class="form-group full"><button type="submit" class="btn-primary" style="width:100%;justify-content:center;">Submit Trade Application <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function submitTrade(e) {
+  e.preventDefault();
+  const fname = document.getElementById('t-fname').value;
+  const code = 'MN-TRADE-' + Math.floor(10000+Math.random()*90000);
+  document.getElementById('trade-form-container').innerHTML = `
+  <div class="success-box">
+    <div class="success-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <div class="success-title">Application Under Review</div>
+    <p class="success-desc">Thank you for applying, ${fname}. A Maison Noir concierge manager will review your professional credentials and contact your studio within 24 hours to activate your portal.</p>
+    <div class="success-code">Application ID: ${code}</div>
+  </div>`;
+  confettiBurst(80);
+}
+
+// ═══════════════════════════════════════════════════════════
+// SHOWROOM
+// ═══════════════════════════════════════════════════════════
+const chambers = [
+  { id:'copper', name:'The Copper Crucible', desc:'A candlelit stone gallery dedicated to hand-forged copper tubs and hammered brass basins. Explores metalwork patinas in flickering amber shadows.', img: products[0].img, focus:'Living finishes & forging textures' },
+  { id:'obsidian', name:'The Obsidian Vitrine', desc:'An obsidian-walled chamber featuring solid volcanic resin slipper baths and Spanish Nero Marquina pedestal basins highlighted by targeted spotlights.', img: products[1].img, focus:'Honed stones & marble veining' },
+  { id:'nickel', name:'The Luminous Atelier', desc:'A dark oak-paneled sanctuary showing mirror-polished nickel bateau baths. Studies high-gloss reflections under tungsten warmth.', img: products[2].img, focus:'Mirror metals & roll-top curves' }
+];
+let activeChamber = 0;
+
+function renderShowroom() {
+  const c = chambers[activeChamber];
+  return `
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="eyebrow">Sanctuary Exhibition</span>
+        <div class="brass-bar"></div>
+        <h1 class="section-title">Gallery Showrooms</h1>
+        <p class="section-subtitle">Book a private, candlelit viewing of our collections at our flagship ateliers.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;" class="detail-layout">
+        <!-- Chambers -->
+        <div>
+          <h3 style="font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--brass);border-bottom:1px solid var(--border);padding-bottom:0.8rem;margin-bottom:1.5rem;font-family:var(--font-sans);">Explore Atelier Chambers</h3>
+          <div class="chamber-card" id="active-chamber-card">
+            <div class="chamber-img-wrap"><img class="chamber-img" id="chamber-img" src="${c.img}" onerror="this.style.background='var(--graphite)'" alt="${c.name}" /></div>
+            <div class="chamber-info">
+              <div class="chamber-name" id="chamber-name">${c.name}</div>
+              <p class="chamber-desc" id="chamber-desc">${c.desc}</p>
+              <div class="chamber-focus" id="chamber-focus">
+                <span>Chamber Study:</span><span>${c.focus}</span>
+              </div>
+            </div>
+          </div>
+          <div class="chamber-tabs">
+            ${chambers.map((ch,i) => `<button class="chamber-tab ${i===activeChamber?'active':''}" id="ctab-${i}" onclick="switchChamber(${i})">${ch.name.split(' ').slice(1).join(' ')}</button>`).join('')}
+          </div>
+        </div>
+
+        <!-- Booking Form -->
+        <div id="showroom-booking">
+          <div class="form-box">
+            <div class="form-box-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Schedule Private Viewing
+            </div>
+            <form onsubmit="submitShowroom(event)" style="display:flex;flex-direction:column;gap:1rem;">
+              <div class="form-group"><label class="form-label">Select Atelier Gallery</label><select class="form-select" id="s-location"><option value="Colaba, Mumbai">Colaba Arts District, Mumbai</option><option value="Alipore, Kolkata">Alipore Gallery, Kolkata</option><option value="Lutyens, New Delhi">Lutyens Estate, New Delhi</option></select></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                <div class="form-group"><label class="form-label">Date</label><input class="form-input" type="date" required id="s-date" /></div>
+                <div class="form-group"><label class="form-label">Time Slot</label><select class="form-select" id="s-time"><option>Morning: 11:00 – 12:30</option><option>Afternoon: 14:00 – 15:30</option><option>Evening: 16:30 – 18:00</option></select></div>
+              </div>
+              <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" type="text" required id="s-name" /></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" required id="s-email" /></div>
+                <div class="form-group"><label class="form-label">Phone</label><input class="form-input" type="tel" required id="s-phone" /></div>
+              </div>
+              <div class="form-note"><svg width="16" height="16" style="color:var(--brass);flex-shrink:0;margin-top:2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><p>Showroom tours are conducted individually. Your dedicated concierge will contact you to verify project details and customize the exhibition lighting.</p></div>
+              <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">Reserve Gallery Slot <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function initShowroomChambers() {}
+function switchChamber(idx) {
+  activeChamber = idx;
+  const c = chambers[idx];
+  const img = document.getElementById('chamber-img');
+  const name = document.getElementById('chamber-name');
+  const desc = document.getElementById('chamber-desc');
+  const focus = document.getElementById('chamber-focus');
+  if (img) img.src = c.img;
+  if (name) name.textContent = c.name;
+  if (desc) desc.textContent = c.desc;
+  if (focus) focus.innerHTML = `<span>Chamber Study:</span><span>${c.focus}</span>`;
+  chambers.forEach((_,i) => {
+    const tab = document.getElementById('ctab-'+i);
+    if (tab) tab.classList.toggle('active', i === idx);
+  });
+}
+
+function submitShowroom(e) {
+  e.preventDefault();
+  const name = document.getElementById('s-name').value;
+  const location = document.getElementById('s-location').value;
+  const date = document.getElementById('s-date').value;
+  const time = document.getElementById('s-time').value;
+  const code = 'MN-VIEW-' + Math.floor(1000+Math.random()*9000);
+  const formattedDate = date ? new Date(date).toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'}) : '—';
+  document.getElementById('showroom-booking').innerHTML = `
+  <div class="success-box">
+    <div class="success-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <div class="success-title">Reservation Confirmed</div>
+    <p class="success-desc">Thank you, ${name}. Your private concierge viewing is confirmed. A gallery host has been assigned and will prepare the exhibition chambers for your arrival.</p>
+    <div style="border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1rem 0;margin:1.5rem 0;text-align:left;display:flex;flex-direction:column;gap:0.6rem;max-width:280px;margin-left:auto;margin-right:auto;">
+      <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.72rem;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--brass)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> ${location}</div>
+      <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.72rem;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--brass)" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg> ${formattedDate}</div>
+      <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.72rem;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--brass)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> ${time}</div>
+    </div>
+    <div class="success-code">Confirmation Code: ${code}</div>
+  </div>`;
+  confettiBurst(70);
+}
+
+// ═══════════════════════════════════════════════════════════
+// WISHLIST
+// ═══════════════════════════════════════════════════════════
+function renderWishlist() {
+  const items = products.filter(p => state.wishlist.includes(p.handle));
+  return `
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="eyebrow">Your Curation</span>
+        <div class="brass-bar"></div>
+        <h1 class="section-title">Saved Pieces</h1>
+        <p class="section-subtitle">A private selection of bespoke fixtures reserved for your sanctuary consideration.</p>
+      </div>
+      ${items.length === 0 ? `
+      <div style="text-align:center;padding:4rem 2rem;">
+        <svg width="40" height="40" style="color:var(--border);margin:0 auto 1.5rem;display:block;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <p style="font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted-fg);">No pieces saved yet</p>
+        <br/><button class="btn-primary" style="margin:1rem auto;" onclick="navigate('shop')">Explore Collection <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+      </div>` : `<div class="product-grid">${items.map(p => `
+      <div class="product-card">
+        <div class="product-img-wrap" onclick="navigate('product','${p.handle}');currentProductHandle='${p.handle}'">
+          <img class="product-img" src="${p.img}" onerror="this.style.background='var(--graphite)'" alt="${p.title}" />
+        </div>
+        <div class="product-info">
+          <div class="product-info-top"><span class="product-name">${p.title}</span><span class="product-price">${fmtINR(p.price)}</span></div>
+          <p class="product-desc">${p.desc.slice(0,100)}...</p>
+          <div style="display:flex;gap:0.6rem;border-top:1px solid oklch(0.25 0.008 60 / 0.4);padding-top:1rem;">
+            <button onclick="addToCart('${p.id}','${p.finishes[0]}')" style="flex:1;background:var(--brass);color:var(--obsidian);border:none;padding:0.8rem;font-size:0.65rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;font-family:var(--font-sans);transition:all 0.4s;" onmouseover="this.style.background='var(--foreground)'" onmouseout="this.style.background='var(--brass)'">Add to Cart</button>
+            <button onclick="toggleWishlist('${p.handle}');render()" style="padding:0.8rem;border:1px solid var(--border);background:transparent;color:var(--muted-fg);cursor:pointer;display:flex;align-items:center;transition:all 0.3s;" title="Remove"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+          </div>
+        </div>
+      </div>`).join('')}</div>`}
+    </div>
+  </section>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// ACCOUNT / CHECKOUT
+// ═══════════════════════════════════════════════════════════
+function renderAccount() {
+  const hasCart = state.cart.length > 0;
+  const subtotal = state.cart.reduce((a,c) => { const p=products.find(x=>x.id===c.productId); return a+(p?.price||0)*c.qty; },0);
+  const shipping = subtotal > 100000 ? 0 : 8500;
+  const total = subtotal + shipping;
+
+  return hasCart ? `
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="eyebrow">Secure Commerce</span>
+        <div class="brass-bar"></div>
+        <h1 class="section-title">Checkout Desk</h1>
+      </div>
+      <div id="checkout-area" style="display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:start;" class="detail-layout">
+        <!-- Left: Form -->
+        <div class="form-box">
+          <div class="form-box-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg> 1. Shipping Sanctuary</div>
+          <form onsubmit="submitCheckout(event,${total})" class="form-grid">
+            <div class="form-group"><label class="form-label">First Name</label><input class="form-input" type="text" required id="c-fname" /></div>
+            <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" type="text" required id="c-lname" /></div>
+            <div class="form-group full"><label class="form-label">Contact Email (for tracking)</label><input class="form-input" type="email" required id="c-email" /></div>
+            <div class="form-group full"><label class="form-label">Delivery Address</label><input class="form-input" type="text" required placeholder="Street Address, Studio or Floor" id="c-address" /></div>
+            <div class="form-group"><label class="form-label">City</label><input class="form-input" type="text" required id="c-city" /></div>
+            <div class="form-group"><label class="form-label">State</label><input class="form-input" type="text" required id="c-province" /></div>
+            <div class="form-group"><label class="form-label">PIN Code</label><input class="form-input" type="text" required id="c-zip" /></div>
+            <div class="form-group"><label class="form-label">Country</label><input class="form-input" type="text" value="India" id="c-country" /></div>
+            <div class="form-group full" style="margin-top:0.5rem;">
+              <div class="form-box-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg> 2. Settlement Desk (Simulated)</div>
+              <div style="background:oklch(0.13 0.005 60 / 0.5);border:1px solid var(--border);padding:1.2rem;display:flex;flex-direction:column;gap:0.8rem;">
+                <input class="form-input" type="text" placeholder="Name on card" />
+                <div style="display:grid;grid-template-columns:2fr 1fr;gap:0.8rem;">
+                  <input class="form-input" type="text" placeholder="•••• •••• •••• ••••" />
+                  <input class="form-input" type="text" placeholder="CVV" />
+                </div>
+              </div>
+            </div>
+            <div class="form-group full"><button type="submit" class="btn-primary" style="width:100%;justify-content:center;">Confirm Purchase &amp; Sign Order <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button></div>
+          </form>
+        </div>
+        <!-- Right: Summary -->
+        <div class="form-box" style="min-width:280px;max-width:340px;">
+          <div class="form-box-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Summary</div>
+          <div style="max-height:250px;overflow-y:auto;">
+            ${state.cart.map(c => { const p=products.find(x=>x.id===c.productId); return p ? `<div class="checkout-summary-item"><div><div style="font-size:0.72rem;color:var(--foreground);">${p.title}</div><div style="font-size:0.6rem;color:var(--brass);text-transform:uppercase;letter-spacing:0.15em;">${c.finish} ×${c.qty}</div></div><span style="font-family:monospace;font-size:0.72rem;color:var(--muted-fg);">${fmtINR(p.price*c.qty)}</span></div>` : ''; }).join('')}
+          </div>
+          <div style="border-top:1px solid var(--border);margin-top:1rem;padding-top:1rem;">
+            <div class="checkout-total-row"><span style="font-size:0.65rem;color:var(--muted-fg);text-transform:uppercase;letter-spacing:0.1em;">Subtotal</span><span style="font-family:monospace;font-size:0.8rem;">${fmtINR(subtotal)}</span></div>
+            <div class="checkout-total-row"><span style="font-size:0.65rem;color:var(--muted-fg);text-transform:uppercase;letter-spacing:0.1em;">Shipping</span><span style="font-family:monospace;font-size:0.8rem;">${shipping===0?'Complimentary':fmtINR(shipping)}</span></div>
+            <div class="checkout-total-row" style="border-top:1px solid var(--border);padding-top:1rem;margin-top:0.5rem;">
+              <span style="font-size:0.68rem;font-weight:600;color:var(--brass);text-transform:uppercase;letter-spacing:0.12em;">Total INR</span>
+              <strong style="font-family:monospace;font-size:1.2rem;color:var(--brass);">${fmtINR(total)}</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>` : `
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="eyebrow">Atelier Client Desk</span>
+        <div class="brass-bar"></div>
+        <h1 class="section-title">Customer Account</h1>
+      </div>
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:3rem;align-items:start;" class="detail-layout">
+        <div>
+          <h3 style="font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--brass);border-bottom:1px solid var(--border);padding-bottom:0.8rem;margin-bottom:1.5rem;font-family:var(--font-sans);">Order History</h3>
+          ${state.orders.length === 0 ? `<div class="form-box" style="text-align:center;padding:3rem;"><p style="font-size:0.72rem;color:var(--muted-fg);letter-spacing:0.2em;text-transform:uppercase;">No transactions recorded yet.</p><br/><button onclick="navigate('shop')" style="color:var(--brass);background:none;border:none;cursor:pointer;font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;font-family:var(--font-sans);">Browse Collection</button></div>` :
+          state.orders.map(o => `
+          <div class="order-card" style="margin-bottom:1.5rem;">
+            <div class="order-card-header">
+              <div><div style="font-size:0.58rem;color:var(--muted-fg);text-transform:uppercase;letter-spacing:0.12em;">Order Number</div><div class="order-num">${o.orderNumber}</div></div>
+              <div style="text-align:right;"><div style="font-size:0.58rem;color:var(--muted-fg);text-transform:uppercase;letter-spacing:0.12em;">Date</div><div style="font-size:0.75rem;margin-top:2px;">${new Date(o.createdAt).toLocaleDateString('en-IN',{year:'numeric',month:'long',day:'numeric'})}</div></div>
+              <span class="status-badge status-${o.fulfillmentStatus.toLowerCase().replace('_','-').replace('unfulfilled','unfulfilled').replace('in_transit','transit')}">${o.fulfillmentStatus}</span>
+            </div>
+            <div class="order-items">${o.lineItems.map(li => `<div class="order-item"><span>${li.title} <em>${li.finish}</em> ×${li.quantity}</span><span class="order-price">${fmtINR(li.price*li.quantity)}</span></div>`).join('')}</div>
+            <div class="order-total"><span>Total Paid</span><strong>${fmtINR(o.totalPrice)}</strong></div>
+            <button class="order-track-link" onclick="trackOrderDirect('${o.orderNumber}','${o.email}')">Track Shipping Package <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </div>`).join('')}
+        </div>
+        <div class="form-box">
+          <div class="form-box-title">Concierge Desk</div>
+          <p style="font-size:0.72rem;color:var(--muted-fg);line-height:1.8;margin-bottom:1.2rem;">Welcome to the client portal. Here you can track active logistics, look up invoice receipts, or review credentials.</p>
+          <div style="background:var(--obsidian);border:1px solid var(--border);padding:1rem;font-size:0.65rem;">
+            <div style="font-weight:600;color:var(--foreground);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.8rem;">Client Profile</div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:0.4rem;"><span style="color:var(--muted-fg);">Credentials</span><span style="color:var(--brass);font-family:monospace;font-weight:600;">Active Client</span></div>
+            <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted-fg);">Concierge</span><span>Aditya Sen</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function submitCheckout(e, total) {
+  e.preventDefault();
+  const fname = document.getElementById('c-fname').value;
+  const email = document.getElementById('c-email').value;
+  const orderNumber = 'MN-' + Math.floor(100000+Math.random()*900000);
+  const delivery = new Date(); delivery.setDate(delivery.getDate()+8);
+  const order = {
+    id: 'order_' + Date.now(), orderNumber, email,
+    createdAt: new Date().toISOString(),
+    totalPrice: total, subtotalPrice: total - 8500,
+    shippingAddress: {
+      firstName: fname,
+      lastName: document.getElementById('c-lname').value,
+      address1: document.getElementById('c-address').value,
+      city: document.getElementById('c-city').value,
+      province: document.getElementById('c-province').value,
+      zip: document.getElementById('c-zip').value,
+      country: document.getElementById('c-country').value
+    },
+    lineItems: state.cart.map(c => { const p=products.find(x=>x.id===c.productId); return { title:p?.title||'Product', quantity:c.qty, finish:c.finish, price:p?.price||0 }; }),
+    fulfillmentStatus: 'UNFULFILLED',
+    estimatedDelivery: delivery.toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'})
+  };
+  state.orders = [order, ...state.orders];
+  state.cart = [];
+  persist();
+  document.getElementById('checkout-area').innerHTML = `
+  <div class="success-box" style="grid-column:1/-1;">
+    <div class="success-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <div class="success-title">Bespoke Order Executed</div>
+    <p class="success-desc">Your order has been safely placed with our atelier. We have registered this with the Shopify logistics network. A custom crate is being scheduled for dispatch.</p>
+    <div style="border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1rem 0;margin:1.5rem 0;text-align:left;display:flex;flex-direction:column;gap:0.5rem;max-width:280px;margin-left:auto;margin-right:auto;font-size:0.72rem;">
+      <div><span style="color:var(--muted-fg);">Order Ref: </span><strong style="font-family:monospace;color:var(--brass);">${orderNumber}</strong></div>
+      <div><span style="color:var(--muted-fg);">Email: </span>${email}</div>
+      <div><span style="color:var(--muted-fg);">Est. Delivery: </span>${order.estimatedDelivery}</div>
+    </div>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1rem;">
+      <button class="btn-primary" onclick="trackOrderDirect('${orderNumber}','${email}')">Track Shipping Status</button>
+      <button class="btn-outline" onclick="navigate('shop')">Continue Browsing</button>
+    </div>
+    <div class="success-code" style="margin-top:1.5rem;">Order ID: ${order.id}</div>
+  </div>`;
+  confettiBurst(100);
+}
+
+function initCheckout() {}
+function trackOrderDirect(orderNum, email) {
+  window._trackOrder = { orderNum, email };
+  navigate('track-order');
+}
+
+// ═══════════════════════════════════════════════════════════
+// TRACK ORDER
+// ═══════════════════════════════════════════════════════════
+function renderTrackOrder() {
+  return `
+  <section class="section">
+    <div class="section-inner" style="max-width:800px;margin:0 auto;">
+      <div class="section-header">
+        <span class="eyebrow">Sanctuary Logistics</span>
+        <div class="brass-bar"></div>
+        <h1 class="section-title">Order Tracking</h1>
+        <p class="section-subtitle">Inquire about the active fulfillment, crating, and delivery schedule of your selection.</p>
+      </div>
+      <!-- Lookup form -->
+      <div class="form-box" style="margin-bottom:2rem;">
+        <form onsubmit="performTrackLookup(event)" style="display:grid;grid-template-columns:1fr 1fr auto;gap:1rem;align-items:end;">
+          <div class="form-group"><label class="form-label">Order Ref Number</label><input class="form-input" type="text" placeholder="e.g. MN-123456" id="tr-order" value="${window._trackOrder?.orderNum||''}" /></div>
+          <div class="form-group"><label class="form-label">Registered Email</label><input class="form-input" type="email" placeholder="architect@studio.com" id="tr-email" value="${window._trackOrder?.email||''}" /></div>
+          <button type="submit" class="btn-primary" style="white-space:nowrap;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Lookup</button>
+        </form>
+        <div id="track-error" style="color:var(--destructive);font-size:0.68rem;text-align:center;margin-top:0.8rem;letter-spacing:0.1em;text-transform:uppercase;"></div>
+      </div>
+      <div id="track-result"></div>
+    </div>
+  </section>`;
+}
+
+function initTrackOrder() {
+  if (window._trackOrder) {
+    const e = {preventDefault:()=>{}};
+    document.getElementById('tr-order').value = window._trackOrder.orderNum;
+    document.getElementById('tr-email').value = window._trackOrder.email;
+    performTrackLookup(e);
+  }
+}
+
+function performTrackLookup(e) {
+  e.preventDefault();
+  const orderNum = (document.getElementById('tr-order')?.value||'').trim().toLowerCase();
+  const email = (document.getElementById('tr-email')?.value||'').trim().toLowerCase();
+  const errEl = document.getElementById('track-error');
+  const resultEl = document.getElementById('track-result');
+  const order = state.orders.find(o => o.orderNumber.toLowerCase() === orderNum && o.email.toLowerCase() === email);
+  if (!order) { if(errEl) errEl.textContent = 'No bespoke transaction matches those records.'; if(resultEl) resultEl.innerHTML = ''; return; }
+  if(errEl) errEl.textContent = '';
+
+  // Compute status
+  const diffH = (Date.now() - new Date(order.createdAt).getTime()) / 3600000;
+  let statusIdx = 1;
+  if (diffH > 24) statusIdx = 4;
+  else if (diffH > 2) statusIdx = 3;
+  else if (diffH > 0.5) statusIdx = 2;
+
+  const steps = [
+    { title:'Order Recorded', desc:'Bespoke specifications registered at Mumbai Atelier. Material sheets allocated.', icon:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>` },
+    { title:'Crated & Verified', desc:'Bespoke hand-wax coating applied. Piece enclosed in padded shock-absorbent timber crate.', icon:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>` },
+    { title:'Concierge Transit', desc:'Dispatched via premium logistics channel. En route with custom insurance coverage.', icon:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>` },
+    { title:'Placed in Sanctuary', desc:'Delivered and unboxed at residential destination. Signature received.', icon:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>` }
+  ];
+
+  if(resultEl) resultEl.innerHTML = `
+  <div class="track-result-box">
+    <div class="track-order-meta">
+      <div class="track-meta-item"><span>Parcel Reference</span><strong>${order.orderNumber}</strong></div>
+      <div class="track-meta-item"><span>Est. Sanctuary Placement</span><strong style="color:var(--foreground);font-family:var(--font-sans);font-size:0.75rem;">${order.estimatedDelivery}</strong></div>
+    </div>
+    <div class="track-steps">
+      ${steps.map((s,i) => `
+      <div class="track-step">
+        <div class="step-connector">
+          <div class="step-node ${i < statusIdx ? 'active' : ''} ${i+1 === statusIdx ? 'current' : ''}">${s.icon}</div>
+          ${i < steps.length-1 ? `<div class="step-line ${i < statusIdx-1 ? 'active' : ''}"></div>` : ''}
+        </div>
+        <div class="step-body">
+          <div class="step-title ${i < statusIdx ? 'active' : ''}">${s.title}</div>
+          <div class="step-desc">${s.desc}</div>
+        </div>
+      </div>`).join('')}
+    </div>
+    <div style="margin-top:2rem;border-top:1px solid var(--border);padding-top:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;font-size:0.72rem;color:var(--muted-fg);">
+      <div><strong style="color:var(--foreground);font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;display:block;margin-bottom:0.5rem;">Sanctuary Address</strong>${order.shippingAddress.firstName} ${order.shippingAddress.lastName}<br/>${order.shippingAddress.address1}<br/>${order.shippingAddress.city}, ${order.shippingAddress.province} - ${order.shippingAddress.zip}<br/>${order.shippingAddress.country}</div>
+      <div><strong style="color:var(--foreground);font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;display:block;margin-bottom:0.5rem;">Logistics Consort</strong>Insured Carrier: Maison Noir Private Freight<br/>Transit Type: Custom crated surface cargo<br/>Fulfillment: <span style="color:var(--brass);font-weight:600;text-transform:uppercase;font-size:0.62rem;">${order.fulfillmentStatus}</span></div>
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// CONFETTI
+// ═══════════════════════════════════════════════════════════
+function confettiBurst(count=40) {
+  const colors = ['#c6a052','#eed49f','#f5e0dc','#d4af7a'];
+  const canvas = document.createElement('canvas');
+  canvas.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;';
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  const particles = Array.from({length:count}, () => ({
+    x: canvas.width/2 + (Math.random()-0.5)*200,
+    y: canvas.height * 0.6,
+    vx: (Math.random()-0.5)*12,
+    vy: -(Math.random()*12+4),
+    color: colors[Math.floor(Math.random()*colors.length)],
+    size: Math.random()*6+3,
+    alpha: 1, gravity: 0.4, rotation: Math.random()*360
+  }));
+  let frame;
+  const animate = () => {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    let alive = false;
+    particles.forEach(p => {
+      p.vy += p.gravity; p.x += p.vx; p.y += p.vy; p.alpha -= 0.015; p.rotation += 5;
+      if (p.alpha > 0) {
+        alive = true;
+        ctx.save(); ctx.globalAlpha = p.alpha; ctx.fillStyle = p.color;
+        ctx.translate(p.x, p.y); ctx.rotate(p.rotation*Math.PI/180);
+        ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+        ctx.restore();
+      }
+    });
+    if (alive) frame = requestAnimationFrame(animate);
+    else { cancelAnimationFrame(frame); canvas.remove(); }
+  };
+  animate();
+}
+
+// Newsletter
+function handleNewsletterSubmit(e) {
+  e.preventDefault();
+  const btn = document.getElementById('nl-btn');
+  if (btn) { btn.textContent = '✓ Subscribed'; btn.style.background='var(--brass)'; btn.style.color='var(--obsidian)'; }
+  document.getElementById('nl-email').value = '';
+  setTimeout(() => { if(btn){btn.textContent='Request Access';btn.style.background='';btn.style.color='';} }, 5000);
+}
+
+// ═══════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════
+window.navigate = function(page, param) {
+  currentPage = page;
+  if (page === 'product' && param) { currentProductHandle = param; }
+  if (page === 'shop') { shopFilter = param || null; }
+  window.scrollTo(0,0);
+  render();
+};
+render();
+updateBadges();
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: oklch(0.13 0.005 60);
+  --color-background: oklch(0.10 0.005 60);
+  --color-graphite: oklch(0.20 0.008 60);
+  --color-card: oklch(0.14 0.006 60);
+  --color-muted: oklch(0.18 0.006 60);
+  --color-border: oklch(0.25 0.008 60);
+  --color-foreground: oklch(0.92 0.015 80);
+  --color-muted-foreground: oklch(0.65 0.015 70);
+  --color-brass: oklch(0.78 0.13 75);
+  --color-primary: oklch(0.78 0.13 75);
+  --color-copper: oklch(0.62 0.13 45);
+  --color-accent: oklch(0.62 0.13 45);
+  --color-destructive: oklch(0.55 0.22 25);
+
+  --shadow-elegant: 0 30px 80px -30px oklch(0 0 0 / 0.75);
+  --shadow-glow: 0 0 60px -10px oklch(0.78 0.13 70 / 0.35);
+
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Cormorant Garamond', serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Custom selection */
+  ::selection {
+    background-color: var(--color-brass);
+    color: var(--color-obsidian);
+  }
+}
+
+@layer utilities {
+  .text-shadow-glow {
+    text-shadow: 0 0 20px oklch(0.78 0.13 75 / 0.3);
+  }
+
+  .gold-gradient {
+    background: linear-gradient(135deg, oklch(0.85 0.10 80) 0%, oklch(0.70 0.14 70) 50%, oklch(0.60 0.12 60) 100%);
+  }
+
+  .gold-text-gradient {
+    background: linear-gradient(135deg, oklch(0.88 0.08 80) 0%, oklch(0.78 0.13 75) 50%, oklch(0.68 0.11 65) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .brass-border-glow {
+    box-shadow: 0 0 15px oklch(0.78 0.13 75 / 0.15);
+  }
+
+  .glassmorphism {
+    background-color: oklch(0.13 0.005 60 / 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: var(--color-background);
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 3px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--color-brass);
+  }
+}
+
+/* Custom transitions and keyframes */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in-delayed {
+  animation: fadeIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+  opacity: 0;
+}
